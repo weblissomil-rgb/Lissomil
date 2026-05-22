@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo — Lissomil MFG</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="catalogo.css">
+    <style>
+        .pagination{display:flex;align-items:center;justify-content:center;gap:.25rem;padding:3rem 2rem 4rem;flex-wrap:wrap}
+        .page-info{font-size:.72rem;font-weight:300;color:var(--gray-400);letter-spacing:1px;margin-right:1rem}
+        .pg-btn{width:34px;height:34px;border:1px solid var(--gray-200);background:transparent;font-family:var(--font-body);font-size:.75rem;font-weight:400;color:var(--gray-600);cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+        .pg-btn:hover:not(:disabled){border-color:var(--black);color:var(--black);background:var(--gray-100)}
+        .pg-btn.active{background:var(--black);color:var(--white);border-color:var(--black);font-weight:500}
+        .pg-btn:disabled{opacity:.3;cursor:not-allowed}
+        .pg-ellipsis{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-size:.75rem;color:var(--gray-400);font-weight:300}
+
+      /* CAROUSEL */
+.hero-carousel{position:relative;width:100%;height:520px;overflow:hidden;background:var(--black)}
+.carousel-track{display:flex;height:100%;transition:transform .7s cubic-bezier(.77,0,.175,1);will-change:transform}
+.carousel-slide{min-width:100%;height:100%;position:relative;overflow:hidden}
+.carousel-slide img{width:100%;height:100%;object-fit:cover;object-position:top center;filter:brightness(.6)}
+.carousel-overlay{display:none}
+.carousel-prev,.carousel-next{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:var(--white);font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;z-index:10;backdrop-filter:blur(4px)}
+.carousel-prev{left:1.5rem}
+.carousel-next{right:1.5rem}
+.carousel-prev:hover,.carousel-next:hover{background:var(--accent);border-color:var(--accent)}
+.carousel-dots{display:none}
+.carousel-counter{display:none}
+
+@media(max-width:768px){
+    .hero-carousel{height:380px}
+}
+
+        /* ── FOOTER (igual al index) ── */
+        footer {
+            background: #011325;
+            padding: 3rem 2rem;
+            border-top: 1px solid #1a252f;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            color: #e0e0e0;
+            letter-spacing: 1px;
+        }
+
+        .footer-section p,
+        .footer-section a {
+            color: #ffffff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            line-height: 1.6;
+            font-size: 0.9rem;
+            font-weight: 300;
+            transition: color 0.2s;
+        }
+
+        .footer-section a:hover { color: #2563eb; }
+
+        .contact-info { margin-bottom: 1rem; }
+        .contact-info p { margin: 0; }
+
+        .map-container-footer {
+            width: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            background: #334155;
+            height: 200px;
+        }
+
+        .map-container-footer iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .map-btn {
+            width: 100%;
+            margin-top: 1rem;
+            padding: 0.8rem;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .map-btn:hover { background: #1d4ed8; }
+
+        .footer-bottom-index {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #445566;
+            color: #95a5a6;
+            font-size: 0.9rem;
+            font-weight: 300;
+            background: #011325;
+            padding-bottom: 1.5rem;
+        }
+
+        @media (max-width: 1024px) {
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .footer-content { grid-template-columns: 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+   <nav class="nav">
+    <a href="index.html" class="nav-brand">Lissomil</a>
+    <ul class="nav-links">
+        <li><a href="index.html#inicio">Inicio</a></li>
+        <li><a href="index.html#sobre">Nosotros</a></li>
+        <li><a href="catalogo.html" class="active">Catálogo</a></li>
+        <li><a href="index.html#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+    </button>
+</nav>
+<ul class="mobile-nav" id="mobileNav">
+    <li><a href="index.html#inicio">Inicio</a></li>
+    <li><a href="index.html#sobre">Nosotros</a></li>
+    <li><a href="catalogo.html" class="active">Catálogo</a></li>
+    <li><a href="index.html#contacto">Contacto</a></li>
+</ul>
+ 
+
+    <!-- CAROUSEL -->
+    <div class="hero-carousel" id="heroCarousel">
+        <div class="carousel-track" id="carouselTrack">
+
+            <div class="carousel-slide is-active">
+                <img src="img/hygoeslavuelta.png" alt="Jeans Negro con Brillos">
+                <div class="carousel-overlay">
+                    <div class="carousel-caption">
+                        <span class="carousel-tag">Colección Actual</span>
+                        <h2 class="carousel-title">Negro<br><em>con Brillos</em></h2>
+                        <p class="carousel-sub">Jeans · Corte Clásico · Hombre</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <img src="img/1.png" alt="Jeans con Brillos Casual">
+                <div class="carousel-overlay">
+                    <div class="carousel-caption">
+                        <span class="carousel-tag">Tendencia</span>
+                        <h2 class="carousel-title">Estilo<br><em>Casual</em></h2>
+                        <p class="carousel-sub">Jeans con Brillos · Verano · Hombre</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="carousel-slide">
+                <img src="img/2.png" alt="Jeans Relaxed Fit">
+                <div class="carousel-overlay">
+                    <div class="carousel-caption">
+                        <span class="carousel-tag">Tendencia</span>
+                        <h2 class="carousel-title">Relaxed<br><em>Fit</em></h2>
+                        <p class="carousel-sub">Jeans · Comfort Premium · Hombre</p>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+
+        <div class="carousel-counter">
+            <span class="cc-current" id="ccCurrent">01</span>
+            <span class="cc-sep">&nbsp;/&nbsp;</span>
+            <span class="cc-total" id="ccTotal">05</span>
+        </div>
+
+        <button class="carousel-prev" id="carouselPrev" aria-label="Anterior">&#8592;</button>
+        <button class="carousel-next" id="carouselNext" aria-label="Siguiente">&#8594;</button>
+        <div class="carousel-dots" id="carouselDots"></div> 
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <div class="search-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="Buscar...">
+        </div>
+        <div class="divider"></div>
+        <div class="filters">
+            <button class="f-btn active" data-filter="todos">Todo</button>
+            <button class="f-btn" data-filter="jeans">HYGO BRAND</button>
+            <button class="f-btn" data-filter="bermudas">REBEL BOLD</button>
+           
+        </div>
+        <div class="toolbar-right">
+            <button class="v-btn" data-view="2col" title="2 col">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                    <rect x="0" y="0" width="6" height="6"/><rect x="8" y="0" width="6" height="6"/>
+                    <rect x="0" y="8" width="6" height="6"/><rect x="8" y="8" width="6" height="6"/>
+                </svg>
+            </button>
+            <button class="v-btn active" data-view="3col" title="3 col">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                    <rect x="0" y="0" width="3.5" height="6"/><rect x="5" y="0" width="3.5" height="6"/><rect x="10" y="0" width="3.5" height="6"/>
+                    <rect x="0" y="8" width="3.5" height="6"/><rect x="5" y="8" width="3.5" height="6"/><rect x="10" y="8" width="3.5" height="6"/>
+                </svg>
+            </button>
+            <button class="v-btn" data-view="4col" title="4 col">
+                <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+                    <rect x="0" y="0" width="2.5" height="6"/><rect x="3.8" y="0" width="2.5" height="6"/><rect x="7.5" y="0" width="2.5" height="6"/><rect x="11.3" y="0" width="2.5" height="6"/>
+                    <rect x="0" y="8" width="2.5" height="6"/><rect x="3.8" y="8" width="2.5" height="6"/><rect x="7.5" y="8" width="2.5" height="6"/><rect x="11.3" y="8" width="2.5" height="6"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="catalog-wrap">
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <p class="sidebar-label">Tipo</p>
+                <div class="s-opt active" data-filter="todos"><span class="s-dot"></span>Todos</div>
+                <div class="s-opt" data-filter="jeans"><span class="s-dot"></span>HYGO BRAND</div>
+                <div class="s-opt" data-filter="bermudas"><span class="s-dot"></span>REBEL BOLD</div>
+        
+        </aside>
+
+        <main class="products-area">
+    <div class="results-bar">
+        <p>Mostrando <span id="count">0</span> de <span id="totalCount">0</span> productos</p>
+    </div>
+    <div class="prod-grid" id="prodGrid">
+
+        <div class="prod-card" data-name="jeans negro con brillos corte clasico" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel1.jpeg" alt="PHYGO BRAND" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon </h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans premium diseño exclusivo" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel9.jpeg" alt="Jeans Premium" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans brillos casual verano estilo" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel7.jpeg" alt="Jeans con Brillos Casual" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda negra brillos moderno" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo20.jpeg" alt="Bermuda Negra con Brillos" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans mezclilla denim moderno" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel6.jpeg" alt="Jeans Mezclilla" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda negro trendy" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo21.jpeg" alt="Bermuda Negro Trendy" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans slim fit azul oscuro denim clasico" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel2.jpeg" alt="Jeans Slim Fit" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans corte recto lavado medio casual basico" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel3.jpeg" alt="Jeans Corte Recto" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans desgastado vintage retro rotos tendencia" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel4.jpeg" alt="Jeans Desgastado Vintage" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans negro skinny elastizado ajustado stretch" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel5.jpeg" alt="Jeans Negro Skinny" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans stone wash azul claro desgastado premium" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel8.jpeg" alt="Jeans Stone Wash" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans tapered fit gris antracita urbano moderno" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel10.jpeg" alt="Jeans Tapered Gris" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans relaxed fit holgado comfort baggy casual" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel11.jpeg" alt="Jeans Relaxed Fit" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans parches bordados artesanal detalles exclusivo" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel12.jpeg" alt="Jeans con Parches" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans negro rasgado rotos street style urban" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel13.jpeg" alt="Jeans Rasgado Negro" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans indigo azul oscuro premium slim denim" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel14.jpeg" alt="Jeans Índigo Premium" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans doble costura reforzado resistente durable trabajo" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel15.jpeg" alt="Jeans Doble Costura" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans carbon stretch elastico oscuro performance alto" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel16.jpeg" alt="Jeans Carbon Stretch" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans azul medio lavado clasico esencial basico" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel17.jpeg" alt="Jeans Azul Medio" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans wide leg ancho recto urban streetwear tendencia" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel18.jpeg" alt="Jeans Wide Leg" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans bordado floral detalles lujo premium brillos negro" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel19.jpeg" alt="Jeans Bordado Floral" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="jeans gris jaspeado sport casual comfort moderno" data-cat="bermudas">
+            <div class="prod-img-wrap"><img src="img/rebel20.jpeg" alt="Jeans Gris Jaspeado" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">REBEL BOLD</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda clasica azul denim hombre esencial" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo1.png" alt="Bermuda Clásica Azul" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND></p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul oscuro slim corte moderno hombre" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo2.png" alt="Bermuda Azul Oscuro Slim" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda desgastada vintage lavado casual playa" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo3.png" alt="Bermuda Desgastada Vintage" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda negra clasica basica sport hombre corte" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo4.png" alt="Bermuda Negra Clásica" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul medio verano playa casual fresco" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo5.png" alt="Bermuda Azul Medio Verano" loading="lazy"><span class="prod-badge">Verano</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda gris antracita moderna urbana hombre diseño" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo6.png" alt="Bermuda Gris Antracita" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda stone wash azul claro efecto lavado verano" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hyg07.png" alt="Bermuda Stone Wash" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda </h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda negra brillos detalles noche elegante premium" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo8.png" alt="Bermuda Negra con Brillos" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda </h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda relaxed holgada comfort fit casual moderna" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo9.png" alt="Bermuda Relaxed Fit" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul rasgada rotos street urban streetwear" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo10.png" alt="Bermuda Azul Rasgada" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda indigo oscuro premium exclusivo slim elegante" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo11.jpeg" alt="Bermuda Índigo Premium" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda gris desgastada verano playa casual fresca" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo12.jpeg" alt="Bermuda Gris Desgastada" loading="lazy"><span class="prod-badge">Verano</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul medio clasica regular fit hombre denim" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo13.jpeg" alt="Bermuda Azul Clásica Regular" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda negro carbon stretch elastico ajustado sport" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo14.jpeg" alt="Bermuda Negra Carbon" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda acid wash efecto manchado exclusivo azul tendencia" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo15.jpeg" alt="Bermuda Acid Wash" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul brillos plateados noche glam edicion especial" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo16.jpeg" alt="Bermuda Brillos Plateados" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda negro profundo mate formal elegante premium hombre" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo17.jpeg" alt="Bermuda Negro Profundo" loading="lazy"><span class="prod-badge">Nuevo</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul denim verano performance atletica sport gym" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo18.jpeg" alt="Bermuda Performance" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul clasica regular coleccion esencial hombre tendencia" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/hygo19.jpeg" alt="Bermuda Azul Colección" loading="lazy"><span class="prod-badge">Tendencia</span><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul denim verano performance atletica sport gym" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/jean7.jpeg" alt="Bermuda Performance" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul denim verano performance atletica sport gym" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/jean1.jpeg" alt="Bermuda Performance" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul denim verano performance atletica sport gym" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/jean2.jpeg" alt="Bermuda Performance" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul denim verano performance atletica sport gym" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/jean4.jpeg" alt="Bermuda Performance" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul denim verano performance atletica sport gym" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/jean5.jpeg" alt="Bermuda Performance" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Pantalon</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+        <div class="prod-card" data-name="bermuda azul denim verano performance atletica sport gym" data-cat="jeans">
+            <div class="prod-img-wrap"><img src="img/jean6.png" alt="Bermuda Performance" loading="lazy"><div class="prod-actions"><a href="https://wa.me/18295213784" target="_blank" class="act-btn act-primary"><i class="fa-brands fa-whatsapp"></i> Consultar precio</a></div></div>
+            <div class="prod-info"><p class="prod-cat">Jeans · Hombre</p><h3 class="prod-name">Bermuda</h3><p class="prod-sub">HYGO BRAND</p></div>
+        </div>
+
+    </div>
+    <div class="pagination" id="pagination"></div>
+</main>
+ </div>
+
+    <!-- FOOTER igual al index.html -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Redes Sociales &amp; Contacto</h3>
+                <div class="contact-info">
+                    <a href="https://wa.me/18295213784" target="_blank">
+                        <i class="fa-brands fa-whatsapp" style="color:white;"></i>
+                        +1 (829) 521-3784
+                    </a>
+                    <a href="https://www.instagram.com/hygojeans" target="_blank">
+                        <i class="fa-brands fa-instagram" style="color:white;"></i>
+                        @hygojeans
+                    </a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=lissomilmfg@gmail.com" target="_blank">
+                        <i class="fa-solid fa-envelope" style="color:white;"></i>
+                        lissomilmfg@gmail.com
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h3>Enlaces Rápidos</h3>
+                <a href="index.html#inicio">Inicio</a>
+                <a href="index.html#sobre">Sobre nosotros</a>
+                <a href="index.html#productos">Productos</a>
+                <a href="index.html#contacto">Contacto</a>
+            </div>
+
+            <div class="footer-section">
+                <h3>Horario &amp; Ubicación</h3>
+                <p><strong>Horario:</strong></p>
+                <p>Lun - Vie: 08:00 a.m. - 05:00 p.m.</p>
+                <p><strong>Dirección:</strong></p>
+                <p>Calle Santa Ana #9 barrio lindo Cruz de Marilopez detrás de IPISA Santiago RD</p>
+            </div>
+
+            <div class="footer-section">
+                <h3>Nuestra Ubicación</h3>
+                <div class="map-container-footer">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3780.8947856634233!2d-71.1966!3d19.4547!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8eb1c45c0c0c0c0d%3A0x0!2sCalle%20Santa%20Ana%2C%20Santiago%2C%20Dominican%20Republic!5e0!3m2!1sen!2sdo!4v1"
+                        width="100%"
+                        height="200"
+                        style="border:0;"
+                        allowfullscreen
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+                <button class="map-btn" onclick="window.open('https://www.google.com/maps/search/Calle+Santa+Ana+9+Santiago+Dominican+Republic', '_blank')">
+                    Ver en Google Maps
+                </button>
+            </div>
+        </div>
+
+        <div class="footer-bottom-index">
+            © 2025 Lissomil MFG | Todos los derechos reservados
+        </div>
+    </footer>
+
+
+    <script>
+    /* CAROUSEL */
+    (function(){
+        const track=document.getElementById('carouselTrack');
+        const slides=Array.from(track.querySelectorAll('.carousel-slide'));
+        const dotsWrap=document.getElementById('carouselDots');
+        const ccCur=document.getElementById('ccCurrent');
+        const ccTot=document.getElementById('ccTotal');
+        const total=slides.length;
+        let current=0,autoTimer;
+        ccTot.textContent=String(total).padStart(2,'0');
+        slides.forEach((_,i)=>{
+            const d=document.createElement('div');
+            d.className='c-dot'+(i===0?' active':'');
+            d.addEventListener('click',()=>goTo(i));
+            dotsWrap.appendChild(d);
+        });
+        function goTo(idx){
+            slides[current].classList.remove('is-active');
+            dotsWrap.children[current].classList.remove('active');
+            current=(idx+total)%total;
+            slides[current].classList.add('is-active');
+            dotsWrap.children[current].classList.add('active');
+            track.style.transform='translateX(-'+current*100+'%)';
+            ccCur.textContent=String(current+1).padStart(2,'0');
+            resetAuto();
+        }
+        document.getElementById('carouselNext').addEventListener('click',()=>goTo(current+1));
+        document.getElementById('carouselPrev').addEventListener('click',()=>goTo(current-1));
+        let tx=0;
+        track.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+        track.addEventListener('touchend',e=>{const d=tx-e.changedTouches[0].clientX;if(Math.abs(d)>50)d>0?goTo(current+1):goTo(current-1);});
+        function resetAuto(){clearInterval(autoTimer);autoTimer=setInterval(()=>goTo(current+1),5000);}
+        resetAuto();
+    })();
+    (function() {
+        const toggle = document.getElementById('navToggle');
+        const mobileNav = document.getElementById('mobileNav');
+        if (!toggle || !mobileNav) return;
+        toggle.addEventListener('click', function() {
+            toggle.classList.toggle('open');
+            mobileNav.classList.toggle('open');
+        });
+        // Cerrar al hacer clic en un link
+        mobileNav.querySelectorAll('a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                toggle.classList.remove('open');
+                mobileNav.classList.remove('open');
+            });
+        });
+        // Cerrar al hacer scroll
+        window.addEventListener('scroll', function() {
+            toggle.classList.remove('open');
+            mobileNav.classList.remove('open');
+        }, { passive: true });
+    })();
+
+    /* CATALOG */
+    const allCards=Array.from(document.querySelectorAll('.prod-card'));
+    const searchEl=document.getElementById('searchInput');
+    const fBtns=document.querySelectorAll('.f-btn');
+    const sOpts=document.querySelectorAll('.s-opt');
+    const countEl=document.getElementById('count');
+    const totalEl=document.getElementById('totalCount');
+    const vBtns=document.querySelectorAll('.v-btn');
+    const grid=document.getElementById('prodGrid');
+    const pgWrap=document.getElementById('pagination');
+    const PER_PAGE=6;
+    let activeFilter='todos',query='',currentPage=1,filtered=[];
+
+    function applyFilter(){
+        filtered=allCards.filter(c=>{
+            const matchF=activeFilter==='todos'||c.dataset.cat.includes(activeFilter);
+            const matchQ=c.dataset.name.includes(query);
+            return matchF&&matchQ;
+        });
+        currentPage=1;render();
+    }
+
+    function render(){
+        const total=filtered.length;
+        const totalPages=Math.max(1,Math.ceil(total/PER_PAGE));
+        if(currentPage>totalPages)currentPage=totalPages;
+        const start=(currentPage-1)*PER_PAGE,end=start+PER_PAGE;
+        const pageCards=filtered.slice(start,end);
+        allCards.forEach(c=>{c.style.display='none';});
+        pageCards.forEach((c,i)=>{
+            c.style.display='block';c.style.animation='none';
+            c.offsetHeight;c.style.animationDelay=(i*.06)+'s';
+            c.style.animation='fadeUp 0.4s ease forwards';
+        });
+        countEl.textContent=pageCards.length;
+        totalEl.textContent=total;
+        const old=grid.querySelector('.no-results');if(old)old.remove();
+        if(total===0){const d=document.createElement('div');d.className='no-results';d.innerHTML='<h3>Sin resultados</h3><p>Intenta con otro término o categoría</p>';grid.appendChild(d);}
+        renderPagination(totalPages);
+    }
+
+    function renderPagination(totalPages){
+        pgWrap.innerHTML='';if(totalPages<=1)return;
+        const info=document.createElement('span');info.className='page-info';
+        info.textContent='Total de '+totalPages+' página'+(totalPages!==1?'s':'');
+        pgWrap.appendChild(info);
+        pgWrap.appendChild(makeArrow('‹',currentPage-1,currentPage===1));
+        getPageRange(currentPage,totalPages).forEach(p=>{
+            if(p==='...'){const el=document.createElement('span');el.className='pg-ellipsis';el.textContent='...';pgWrap.appendChild(el);}
+            else{const btn=document.createElement('button');btn.className='pg-btn'+(p===currentPage?' active':'');btn.textContent=p;btn.addEventListener('click',()=>goToPg(p));pgWrap.appendChild(btn);}
+        });
+        pgWrap.appendChild(makeArrow('›',currentPage+1,currentPage===totalPages));
+    }
+
+    function makeArrow(label,target,disabled){
+        const btn=document.createElement('button');btn.className='pg-btn';btn.textContent=label;btn.disabled=disabled;
+        if(!disabled)btn.addEventListener('click',()=>goToPg(target));return btn;
+    }
+
+    function goToPg(page){currentPage=page;render();document.querySelector('.products-area').scrollIntoView({behavior:'smooth',block:'start'});}
+
+    function getPageRange(cur,total){
+        if(total<=7)return Array.from({length:total},(_,i)=>i+1);
+        const set=new Set([1,total,cur,cur-1,cur+1].filter(p=>p>=1&&p<=total));
+        const sorted=[...set].sort((a,b)=>a-b);const result=[];
+        sorted.forEach((p,i)=>{if(i>0&&p-sorted[i-1]>1)result.push('...');result.push(p);});
+        return result;
+    }
+
+    searchEl.addEventListener('input',e=>{query=e.target.value.trim().toLowerCase();applyFilter();});
+    fBtns.forEach(b=>b.addEventListener('click',()=>{fBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');activeFilter=b.dataset.filter;syncSidebar(activeFilter);applyFilter();}));
+    sOpts.forEach(o=>o.addEventListener('click',()=>{const group=o.closest('.sidebar-section').querySelectorAll('.s-opt');group.forEach(x=>x.classList.remove('active'));o.classList.add('active');activeFilter=o.dataset.filter;syncToolbar(activeFilter);applyFilter();}));
+    function syncSidebar(f){sOpts.forEach(o=>o.classList.toggle('active',o.dataset.filter===f));}
+    function syncToolbar(f){fBtns.forEach(b=>b.classList.toggle('active',b.dataset.filter===f));}
+    vBtns.forEach(b=>b.addEventListener('click',()=>{vBtns.forEach(x=>x.classList.remove('active'));b.classList.add('active');grid.className='prod-grid';if(b.dataset.view==='2col')grid.classList.add('view-2col');if(b.dataset.view==='4col')grid.classList.add('view-4col');}));
+
+    applyFilter();
+    </script>
+</body>
+</html>
+
